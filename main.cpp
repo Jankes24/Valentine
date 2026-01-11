@@ -1,33 +1,18 @@
-#include <iostream>
-#include <vector>
-#include <thread>
-#include <chrono>
-#include <cmath>
-#define H_X(t) std::pow(std::sin(t),3)
-#define H_Y(t) (12*std::cos(t)-5*std::cos(2*t)-2*std::cos(3*t)-std::cos(4*t))/16 + 0.1
-#define W 60
-#define H 30
-#define SIZE 1
-#define RES 0.01
-#define DEPTH 1.4
-struct Point3D { double x; double y; double z; };
-struct Point2D { double x; double y; };
-std::ostream& operator <<(std::ostream& os, const Point3D& point) { return os << "{ " << point.x << ", " << point.y << ", " << point.z << " }"; }
-Point3D Heart(double t) { return { H_X(t), H_Y(t), 0 }; }
-Point3D RotateY(Point3D p, double a) { return { p.x * std::cos(a) + p.z * std::sin(a), p.y, -p.x * std::sin(a) + p.z * std::cos(a) }; }
-Point2D Cast2D(Point3D p) { return { p.x/(p.z+DEPTH), p.y/(p.z+DEPTH) }; }
-void ClearBuffer(char bitMap[H][W+1]) {for(size_t h{};h<H;h++)for(size_t w{};w<W;w++)bitMap[h][w]=' ';}
-void DrawPoint(Point2D p, char bitMap[H][W+1]) { bitMap[std::clamp(int((1-(p.y+1)/2)*(H-1)),0,H-1)][std::clamp(int((p.x+1)/2*(W-1)), 0, W-1)] = '#'; }
-void DrawText(char bitMap[H][W+1], const char *c, size_t size, size_t height){for (size_t i{}; i<size; i++) bitMap[height][W/2-size/2+i]=c[i];}
-void Draw(char bitMap[H][W+1]){for (size_t i = 0; i < H; i++)std::cout << bitMap[i] << '\n';}
-
-int main() {
-  char bitMap[H][W+1]{'\0'};
-  ClearBuffer(bitMap);
-  std::vector<Point3D> points;
-  points.reserve(6.3/RES);
-  for (double t = 0; t < std::numbers::pi * 2; t+=RES)
-    points.emplace_back(Heart(t));
-  for (double a{}; a < 100; a+=0.01)
-  {for (Point3D& p : points){DrawText(bitMap, "Kocia Kawiarnia?", 16, 14);DrawPoint(Cast2D(RotateY(p,a)), bitMap);}  Draw(bitMap); std::this_thread::sleep_for(std::chrono::milliseconds(10));system("clear");ClearBuffer(bitMap);}
-}
+#include<iostream>
+#include<vector>
+#include<thread>
+#include<chrono>
+#include<cmath>
+using namespace std; using d=double;
+#define M(x) char M[30][x]
+struct P3{d x;d y;d z;};
+P3 H(d t){return{pow(sin(t),3),(12*cos(t)-5*cos(2*t)-2*cos(3*t)-cos(4*t))/16};}
+P3 RY(P3 p,d a){return{p.x*cos(a)+p.z*sin(a),p.y,-p.x*sin(a)+p.z*cos(a)};}
+P3 C2(P3 p){return{p.x/(p.z+1.4),p.y/(p.z+1.4)};}
+void CB(M(61)){for(int h{};h<30;h++)for(int w{};w<60;w++)M[h][w]=' ';}
+void DP(P3 p,M(61)) { M[clamp(int((1-(p.y+1)/2)*29),0,29)][clamp(int((p.x+1)/2*59),0,59)]='#';}
+void DT(M(61),auto c){for (int i{};i<16;i++)M[14][22+i]=c[i];}
+void D(M(61)){for(int i{};i<30;i++)cout<<M[i]<<'\n';}
+int main() { M(61){'\0'}; CB(M);
+vector<P3> ps;for (d t{};t<6.28;t+=0.01)ps.emplace_back(H(t)); d a{};
+while(1){for(P3& p:ps)DP(C2(RY(p,a)),M);DT(M,"Kocia Kawiarnia?");D(M);this_thread::sleep_for(chrono::milliseconds(10));system("clear");CB(M);a+=0.01;}}
