@@ -1,18 +1,9 @@
 #include<iostream>
-#include<vector>
-#include<thread>
-#include<chrono>
+#include<unistd.h> 
 #include<cmath>
-using namespace std; using d=double;
-#define M(x) char M[30][x]
-struct P3{d x;d y;d z;};
-P3 H(d t){return{pow(sin(t),3),(12*cos(t)-5*cos(2*t)-2*cos(3*t)-cos(4*t))/16};}
-P3 RY(P3 p,d a){return{p.x*cos(a)+p.z*sin(a),p.y,-p.x*sin(a)+p.z*cos(a)};}
-P3 C2(P3 p){return{p.x/(p.z+1.4),p.y/(p.z+1.4)};}
-void CB(M(61)){for(int h{};h<30;h++)for(int w{};w<60;w++)M[h][w]=' ';}
-void DP(P3 p,M(61)) { M[clamp(int((1-(p.y+1)/2)*29),0,29)][clamp(int((p.x+1)/2*59),0,59)]='#';}
-void DT(M(61),auto c){for (int i{};i<16;i++)M[14][22+i]=c[i];}
-void D(M(61)){for(int i{};i<30;i++)cout<<M[i]<<'\n';}
-int main() { M(61){'\0'}; CB(M);
-vector<P3> ps;for (d t{};t<6.28;t+=0.01)ps.emplace_back(H(t)); d a{};
-while(1){for(P3& p:ps)DP(C2(RY(p,a)),M);DT(M,"Kocia Kawiarnia?");D(M);this_thread::sleep_for(chrono::milliseconds(10));system("clear");CB(M);a+=0.01;}}
+#define S(t) std::sin(t)
+#define C(t) std::cos(t)
+#define L(a,b) ((a)<0?0:(a)>(b)?(b):(a)) 
+char M[30][61]{'\0'};auto CB=[](){for(int h{};h<30;h++)for(int w{};w<60;w++)M[h][w]=' ';};int main(){CB();auto a=.0;while(1){for(auto t=.0;t<6.28;t+=0.01){auto x=S(t)*S(t)*S(t),z=-x*S(a)+1.4;
+M[L(int((1-((12*C(t)-5*C(2*t)-2*C(3*t)-C(4*t))/16/z+1)/2)*29),29)][L(int((x*C(a)/z+1)/2*59),59)]='#';}for(int i=0;i<16;i++)
+M[14][22+i]="Kocia Kawiarnia?"[i];for(int i=0;i<30;i++)std::cout<<M[i]<<'\n';usleep(10000);std::cout<<"\033[3J\033[H\033[2J";CB();a=fmod(a+0.01,6.28);}}
