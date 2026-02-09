@@ -34,7 +34,7 @@ function Yes(el) {
   const r = el.getBoundingClientRect();
   text = "🩷 ZADZWOŃ 576 059 469 🩷";
   Confetti(r.left+r.width/2,r.top+r.height/2,100);
-  window.location.href = "tel:+48123456789";
+  window.location.href = "tel:+48576059469";
 }
 function No(el) {
   el.textContent = "TAKKK!!!!!";
