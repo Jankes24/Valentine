@@ -25,20 +25,21 @@ div {
 h3 {
   font-family: monospace;
   padding: 10px;
-  border: 2px green solid;
-  border-radius: 5px;
+  border: 1px green solid;
+  border-radius: 2px;
   font-size: clamp(8px, 5vw, 30px);
   transition: 0.5s;
 }
 h3:hover {
   cursor: pointer;
-  color: black;
   border-radius: 5px;
-  background-color: green;
-  transition: 0.2s;
 }
 h3:active {
+  color: black;
+  background-color: green;
+  border-color: black;
   scale: 1.1;
+  transition: 0.1s;
 }
 
 
