@@ -40,6 +40,7 @@ function Yes(el) {
 }
 function No(el) {
   el.textContent = "TAKK!!!";
+  alert("Myliłem się, nie to jednak nie jest odpowiedź :)");
   el.onclick = ()=>Yes(el);
 }
 requestAnimationFrame(loop);
